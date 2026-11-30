@@ -142,7 +142,7 @@ export default function WhyUs() {
         >
           ПОЧЕМУ РОДИТЕЛИ
         </Reveal>
-        <Hand x={89} y={2753 + Y} w={449} file="/images/texts/t_1-69.png" text="выбирают нас" z={3} />
+        <Hand x={87} y={2742 + Y} w={449} file="/images/texts/t_1-69.png" text="выбирают нас" z={3} />
         <Reveal
           as="p"
           className="tm-font-body absolute font-medium text-[#3D3D3D]"
@@ -162,7 +162,7 @@ export default function WhyUs() {
         <Deco x={612} y={3022 + Y} w={101} h={118} src="/images/frag_image_128_1-129.png" z={4} mobile="show" />
         <Deco x={1101} y={3027 + Y} w={113} h={114} src="/images/frag_image_128_1-130.png" z={4} mobile="show" />
 
-        <Hand x={179} y={2970 + Y} w={203} file="/images/texts/t_1-72.png" text="лето, которое помнят" />
+        <Hand x={178} y={2965 + Y} w={203} file="/images/texts/t_1-72.png" text="лето, которое помнят" />
         <Deco x={177} y={2992 + Y} w={257} src="/images/decor_Vector_17_1-120.png" z={1} />
         <Deco x={515} y={3340 + Y} w={142} h={100} src="/images/frag_image_128_1-136.png" z={1} mobile="show" />
 
