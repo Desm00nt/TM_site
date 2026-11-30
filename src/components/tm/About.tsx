@@ -103,7 +103,7 @@ export default function About() {
         <Fig box={[65, 1419 + Y, 504.564, 506.894]} inner={[449.002, 451.712]} rot={-7.57} src="/images/image_93_1-32.png" fit="cover" z={1} />
         <Hand x={153} y={1393 + Y} w={306} file="/images/texts/t_1-66.png" text="Территория сплочения" />
         <Fig box={[99.734, 1419 + Y, 103.528, 109.667]} inner={[97.352, 54.168]} rot={129.23} src="/images/image_212_1-291.png" crop={{ h: 284.44, l: -126.89, t: -167.22, w: 237.4 }} z={5} />
-        <Hand x={1006} y={1448 + Y} w={90.4} file="/images/texts/t_1-80.png" text="+ 100 друзей" />
+        <Hand x={534} y={1553 + Y} w={90} file="/images/texts/t_1-80.png" text="+ 100 друзей" />
         <PaperText x={210} y={1585}>
           Атмосфера доверия
           <br />
