@@ -69,7 +69,7 @@ export default function Reviews() {
         >
           ОТЗЫВЫ РОДИТЕЛЕЙ
         </Reveal>
-        <Hand x={95} y={6067 + Y} w={237} file="/images/texts/t_1-70.png" text="и детей" />
+        <Hand x={95} y={6057 + Y} w={237} file="/images/texts/t_1-70.png" text="и детей" />
         <Hand x={732} y={5958 + Y} w={201} file="/images/texts/t_1-143.png" text="впечатления из первых уст" />
         <Deco x={1031} y={5872 + Y} w={206} h={218} src="/images/frag_IMG_6316_(1)_1_1-217.png" z={6} className="tm-float" />
 
