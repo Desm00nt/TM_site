@@ -66,7 +66,7 @@ jobs:
                   global shift_buttons
                   tag = match.group(0)
                   if 'aria-label="Подобрать смену"' in tag:
-                      tag, n1 = re.sub(r'href="#[^"]*"', 'href="#shifts"', tag, count=1)
+                      tag, n1 = re.subn(r'href="#[^"]*"', 'href="#shifts"', tag, count=1)
                       tag, n2 = re.sub(r'data-act="pop"', 'data-act="go-shifts"', tag, count=1)
                       if n1 and n2:
                           shift_buttons += 1
