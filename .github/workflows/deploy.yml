@@ -55,7 +55,7 @@ jobs:
 
           site = Path(sys.argv[1])
           vk_url = "https://vk.ru/territorymy"
-          vk_pattern = re.compile(r"https?://(?:www\\.)?vk\\.com/?", re.I)
+          vk_pattern = re.compile(r"https?://(?:www\.)?vk\.com/?", re.I)
           vk_replacements = 0
           shift_buttons = 0
 
@@ -66,13 +66,13 @@ jobs:
                   global shift_buttons
                   tag = match.group(0)
                   if 'aria-label="Подобрать смену"' in tag:
-                      tag, n1 = re.subn(r'href="#[^"]*"', 'href="#shifts"', tag, count=1)
-                      tag, n2 = re.subn(r'data-act="pop"', 'data-act="go-shifts"', tag, count=1)
+                      tag, n1 = re.sub(r'href="#[^"]*"', 'href="#shifts"', tag, count=1)
+                      tag, n2 = re.sub(r'data-act="pop"', 'data-act="go-shifts"', tag, count=1)
                       if n1 and n2:
                           shift_buttons += 1
                   return tag
 
-              html = re.sub(r"<a\\b[^>]*>", patch_anchor, html)
+              html = re.sub(r"<a\b[^>]*>", patch_anchor, html)
               html, count = vk_pattern.subn(vk_url, html)
               vk_replacements += count
               path.write_text(html, encoding="utf-8")
@@ -86,8 +86,6 @@ jobs:
           print(f"Changed {shift_buttons} 'Подобрать смену' button(s) to smooth-scroll to #shifts.")
           PY
 
-          # Replace the old Next.js project with the extracted static site,
-          # while preserving Git metadata and the deployment workflow.
           rsync -a --delete --exclude='/.git/' --exclude='/.github/' "$SITE_DIR/" ./
           rm -f "$ZIP"
           rm -f .github/workflows/inspect-upload.yml .github/workflows/inspect-nav.yml
