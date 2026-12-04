@@ -17,14 +17,17 @@ jobs:
         run: |
           set -euo pipefail
           ZIP="$(find . -maxdepth 1 -type f -iname '*.zip' | head -n 1)"
-          test -n "$ZIP"
-          echo "ARCHIVE=$ZIP"
-          unzip -t "$ZIP" | tail -n 2
-          echo "FILES:"
-          unzip -Z1 "$ZIP" | head -n 40
           mkdir -p /tmp/site
           unzip -q "$ZIP" -d /tmp/site
-          echo "HTML FILES:"
-          find /tmp/site -type f -iname '*.html' -print
-          echo "MATCHES:"
-          grep -RniE 'подобрать|смен|vk\.ru|вконтакте|ВКонтакте' /tmp/site --include='*.html' --include='*.js' --include='*.css' | head -n 120 || true
+          echo "=== APP JS ==="
+          sed -n '1,190p' /tmp/site/site/assets/app.js
+          echo "=== FORM / SHIFTS HTML ==="
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('/tmp/site/site/index.html').read_text()
+          for term in ['id="form"', 'data-anc="shifts"', 'data-act="pop"']:
+              p=s.find(term)
+              print("\\n---",term,p,"---")
+              print(s[max(0,p-500):p+1800] if p>=0 else "NOT FOUND")
+          PY
