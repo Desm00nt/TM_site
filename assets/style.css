@@ -163,3 +163,14 @@ body{margin:0;background:#D9E3F4;font-family:"Montserrat",system-ui,sans-serif;c
 .gallery-vk::after{content:"";position:absolute;right:6%;bottom:4px;width:17%;height:2px;border-radius:2px;background:#EC812D;transform:scaleX(0);transform-origin:left;transition:transform .28s ease;pointer-events:none}
 .gallery-vk:hover::after,.gallery-vk:focus-visible::after{transform:scaleX(1)}
 @media(max-width:767px){.gallery-vk::after{right:7%;width:26%}}
+
+/* Mobile refinements */
+@media(max-width:767px){
+  /* The burger belongs to the scrolling page content, not a fixed viewport layer. */
+  #mob .s:has([data-act="menu"]){position:absolute!important}
+  #mob .parr{display:flex;align-items:center;justify-content:center}
+  #mob .parr::before{content:"";display:block;width:11px;height:11px;border-top:2.5px solid #D9E3F4;border-right:2.5px solid #D9E3F4;border-radius:1px}
+  #mob .parr[data-d="-1"]::before{transform:rotate(-135deg);margin-left:5px}
+  #mob .parr[data-d="1"]::before{transform:rotate(45deg);margin-right:5px}
+  #mob .parr:active{background:rgba(255,255,255,.16)}
+}
