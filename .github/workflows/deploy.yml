@@ -3,7 +3,12 @@ on:
   push:
     branches: [main]
     paths:
-      - "territoriya-my-site (2).zip"
+      - "index.html"
+      - "assets/**"
+      - "img/**"
+      - "fonts/**"
+      - "favicon.png"
+      - ".nojekyll"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 permissions:
@@ -13,102 +18,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Extract and patch uploaded site
+      - name: Prepare static site
         shell: bash
         run: |
           set -euo pipefail
-          ZIP="$(find . -maxdepth 1 -type f -iname '*.zip' -print -quit)"
-          if [[ -z "$ZIP" ]]; then
-            echo "No site ZIP found in repository root."
-            exit 1
-          fi
-
-          python3 - "$ZIP" <<'PY'
-          import sys, zipfile
-          from pathlib import PurePosixPath
-          archive = sys.argv[1]
-          with zipfile.ZipFile(archive) as z:
-              bad = z.testzip()
-              if bad:
-                  raise SystemExit(f"Corrupt ZIP member: {bad}")
-              names = z.namelist()
-              if "site/index.html" not in names:
-                  raise SystemExit("Expected site/index.html inside the uploaded ZIP.")
-              for name in names:
-                  p = PurePosixPath(name)
-                  if p.is_absolute() or ".." in p.parts:
-                      raise SystemExit(f"Unsafe archive path: {name}")
-          PY
-
-          rm -rf /tmp/tm-upload
-          mkdir -p /tmp/tm-upload
-          unzip -q "$ZIP" -d /tmp/tm-upload
-          SITE_DIR="/tmp/tm-upload/site"
-          test -f "$SITE_DIR/index.html"
-
-          python3 - "$SITE_DIR" <<'PY'
-          import re, sys
-          from pathlib import Path
-
-          site = Path(sys.argv[1])
-          vk_url = "https://vk.ru/territorymy"
-          vk_pattern = re.compile(r"https?://(?:www\.)?vk\.com/?", re.I)
-          vk_replacements = 0
-          shift_buttons = 0
-
-          for path in site.rglob("*.html"):
-              html = path.read_text(encoding="utf-8")
-
-              def patch_anchor(match):
-                  global shift_buttons
-                  tag = match.group(0)
-                  if 'aria-label="Подобрать смену"' in tag:
-                      tag, n1 = re.subn(r'href="#[^"]*"', 'href="#shifts"', tag, count=1)
-                      tag, n2 = re.subn(r'data-act="pop"', 'data-act="go-shifts"', tag, count=1)
-                      if n1 and n2:
-                          shift_buttons += 1
-                  return tag
-
-              html = re.sub(r"<a\b[^>]*>", patch_anchor, html)
-              html, count = vk_pattern.subn(vk_url, html)
-              vk_replacements += count
-              path.write_text(html, encoding="utf-8")
-
-          if shift_buttons < 1:
-              raise SystemExit("Could not find the 'Подобрать смену' button with its popup action.")
-          if vk_replacements < 1:
-              raise SystemExit("No existing VK links were found to update.")
-
-          print(f"Updated {vk_replacements} VK link(s).")
-          print(f"Changed {shift_buttons} 'Подобрать смену' button(s) to smooth-scroll to #shifts.")
-          PY
-
-          rsync -a --delete --exclude='/.git/' --exclude='/.github/' "$SITE_DIR/" ./
-          rm -f "$ZIP"
-          rm -f .github/workflows/inspect-upload.yml .github/workflows/inspect-nav.yml
-          touch .nojekyll
-
           test -f index.html
-          test -d assets
-          test -d img
           test -f assets/app.js
           test -f assets/style.css
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git status --short
-          git commit -m "chore: replace Next.js app with updated static site [skip ci]"
-          git push origin HEAD:main
-
-          rm -rf /tmp/tm-pages
+          test -d img
+          test -d fonts
           mkdir -p /tmp/tm-pages
-          rsync -a --exclude='/.git/' --exclude='/.github/' ./ /tmp/tm-pages/
+          rsync -a --delete --exclude='/.git/' --exclude='/.github/' ./ /tmp/tm-pages/
           touch /tmp/tm-pages/.nojekyll
-
       - name: Publish to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
