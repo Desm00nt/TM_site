@@ -3,7 +3,7 @@
 /* ====== НАСТРОЙКА ======
    FORM_ENDPOINT — адрес вашего обработчика заявок (POST, JSON: {name, phone}).
    Пока адрес пуст, форма проверяет поля и показывает «Спасибо», но никуда не отправляет. */
-const FORM_ENDPOINT = '';
+const FORM_ENDPOINT = 'https://tm.deniska-kartuzov.workers.dev/';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
