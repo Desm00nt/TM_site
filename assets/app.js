@@ -169,7 +169,7 @@ async function submit() {
       const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, phone: '+' + digits }) });
       let result = {};
       try { result = await r.json(); } catch (_) {}
-      if (!r.ok || !result.ok) throw new Error(result.error || ('http ' + r.status));
+      if (!r.ok || !result.ok) { const error = new Error(result.error || ('http ' + r.status)); error.detail = result.detail || ''; throw error; }
     }
     const t = $('.thanks', f);
     t.textContent = 'Спасибо! Мы свяжемся с вами';
@@ -178,7 +178,8 @@ async function submit() {
     [nm, ph].forEach(i => i.disabled = true);
   } catch (err) {
     console.error('Ошибка отправки заявки:', err);
-    alert('Не удалось отправить заявку (' + (err && err.message ? err.message : 'unknown_error') + '). Позвоните нам: +7 (927) 038-42-22');
+    const reason = err && err.message ? err.message : 'unknown_error';
+    alert('Не удалось отправить заявку: ' + reason + (err && err.detail ? ' — ' + err.detail : '') + '. Позвоните нам: +7 (927) 038-42-22');
   } finally { sending = false; }
 }
 
