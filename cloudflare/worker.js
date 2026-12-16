@@ -81,7 +81,8 @@ export default {
             chat_id: env.TELEGRAM_CHAT_ID,
             text: message,
             disable_web_page_preview: true
-          })
+          }),
+          signal: AbortSignal.timeout(10000)
         }
       );
     } catch {
@@ -96,7 +97,9 @@ export default {
     }
 
     if (!telegramResponse.ok || !telegramData.ok) {
-      return json({ ok: false, error: "telegram_rejected" }, 502, origin);
+      // Return only Telegram's safe diagnostic description; never expose the bot token.
+      const description = typeof telegramData.description === "string" ? telegramData.description.slice(0, 180) : "Telegram API rejected the request";
+      return json({ ok: false, error: "telegram_rejected", detail: description, telegram_status: telegramResponse.status }, 502, origin);
     }
 
     return json({ ok: true }, 200, origin);
