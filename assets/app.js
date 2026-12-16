@@ -177,7 +177,8 @@ async function submit() {
     const btn = $('[data-act=submit]', st); if (btn) { const s = btn.closest('.s'); s.style.transition = 'opacity .3s'; s.style.opacity = 0; s.style.pointerEvents = 'none'; }
     [nm, ph].forEach(i => i.disabled = true);
   } catch (err) {
-    alert('Не удалось отправить заявку. Позвоните нам: +7 (927) 038-42-22');
+    console.error('Ошибка отправки заявки:', err);
+    alert('Не удалось отправить заявку (' + (err && err.message ? err.message : 'unknown_error') + '). Позвоните нам: +7 (927) 038-42-22');
   } finally { sending = false; }
 }
 
