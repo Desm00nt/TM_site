@@ -167,7 +167,9 @@ async function submit() {
   try {
     if (FORM_ENDPOINT) {
       const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, phone: '+' + digits }) });
-      if (!r.ok) throw new Error('http ' + r.status);
+      let result = {};
+      try { result = await r.json(); } catch (_) {}
+      if (!r.ok || !result.ok) throw new Error(result.error || ('http ' + r.status));
     }
     const t = $('.thanks', f);
     t.textContent = 'Спасибо! Мы свяжемся с вами';
