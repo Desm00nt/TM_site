@@ -214,17 +214,27 @@ async function submit() {
     bad[0].focus({ preventScroll: true }); return;
   }
   if (sending) return; sending = true;
+  const t = $('.thanks', f);
+  const btn = $('[data-act=submit]', st);
+  const btnSurface = btn && btn.closest('.s');
+  t.textContent = 'Отправляем заявку…';
+  f.classList.add('sending');
+  if (btnSurface) btnSurface.style.pointerEvents = 'none';
+  [nm, ph].forEach(i => i.disabled = true);
   try {
     if (!FORM_ENDPOINT || FORM_ENDPOINT.indexOf('ВСТАВЬТЕ_URL_') === 0) {
       throw new Error('form_backend_not_configured');
     }
     await sendApplicationToAppsScript(name, '+' + digits);
-    const t = $('.thanks', f);
-    t.textContent = 'Спасибо! Мы свяжемся с вами';
+    t.textContent = 'Заявка отправлена! Мы свяжемся с вами';
+    f.classList.remove('sending');
     f.classList.add('done');
-    const btn = $('[data-act=submit]', st); if (btn) { const s = btn.closest('.s'); s.style.transition = 'opacity .3s'; s.style.opacity = 0; s.style.pointerEvents = 'none'; }
-    [nm, ph].forEach(i => i.disabled = true);
+    if (btnSurface) { btnSurface.style.transition = 'opacity .3s'; btnSurface.style.opacity = 0; }
   } catch (err) {
+    f.classList.remove('sending');
+    t.textContent = '';
+    if (btnSurface) btnSurface.style.pointerEvents = '';
+    [nm, ph].forEach(i => i.disabled = false);
     console.error('Ошибка отправки заявки:', err);
     const reason = err && err.message ? err.message : 'unknown_error';
     alert('Не удалось отправить заявку: ' + reason + (err && err.detail ? ' — ' + err.detail : '') + '. Позвоните нам: +7 (927) 038-42-22');
