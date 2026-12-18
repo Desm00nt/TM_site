@@ -2,7 +2,7 @@
 'use strict';
 /* ====== НАСТРОЙКА ======
    FORM_ENDPOINT — URL опубликованного Google Apps Script Web App (оканчивается на /exec). */
-const FORM_ENDPOINT = 'ВСТАВЬТЕ_URL_ВЕБ_ПРИЛОЖЕНИЯ_GOOGLE_APPS_SCRIPT';
+const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxzV-3qivMjBMSCccjcZ0AO_Xax-ziGyzKdav0O0fgGzEtPPxCIYGMdVTvlTP4dQGuQ/exec';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
