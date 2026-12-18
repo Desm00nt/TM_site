@@ -3,7 +3,7 @@
 /* ====== НАСТРОЙКА ======
    FORM_ENDPOINT — адрес вашего обработчика заявок (POST, JSON: {name, phone}).
    Пока адрес пуст, форма проверяет поля и показывает «Спасибо», но никуда не отправляет. */
-const FORM_ENDPOINT = 'https://tm.deniska-kartuzov.workers.dev/';
+const FORM_ENDPOINT = 'ВСТАВЬТЕ_URL_ВЕБ_ПРИЛОЖЕНИЯ_GOOGLE_APPS_SCRIPT';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -153,6 +153,58 @@ function formInit(st) {
   [nm, ph].forEach(i => i.addEventListener('input', () => i.classList.remove('err')));
 }
 let sending = false;
+function sendApplicationToAppsScript(name, phone) {
+  return new Promise((resolve, reject) => {
+    const requestId = 'tm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+    const frameName = 'tm_form_frame_' + requestId;
+    const iframe = document.createElement('iframe');
+    iframe.name = frameName;
+    iframe.title = 'Отправка заявки';
+    iframe.hidden = true;
+
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = FORM_ENDPOINT;
+    form.target = frameName;
+    form.hidden = true;
+
+    const fields = { name, phone, requestId };
+    Object.keys(fields).forEach(key => {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = key;
+      input.value = fields[key];
+      form.appendChild(input);
+    });
+
+    let finished = false;
+    const cleanup = () => {
+      window.removeEventListener('message', onMessage);
+      clearTimeout(timer);
+      form.remove();
+      iframe.remove();
+    };
+    const finish = (error) => {
+      if (finished) return;
+      finished = true;
+      cleanup();
+      error ? reject(error) : resolve();
+    };
+    const onMessage = (event) => {
+      if (event.source !== iframe.contentWindow) return;
+      const data = event.data;
+      if (!data || data.type !== 'tm-form-result' || data.requestId !== requestId) return;
+      if (data.ok) finish();
+      else finish(new Error(data.error || 'telegram_send_failed'));
+    };
+    const timer = setTimeout(() => finish(new Error('form_request_timeout')), 25000);
+
+    window.addEventListener('message', onMessage);
+    document.body.appendChild(iframe);
+    document.body.appendChild(form);
+    form.submit();
+  });
+}
 async function submit() {
   const st = active(), f = $('.fm', st), nm = $('[name=name]', f), ph = $('[name=phone]', f);
   const name = nm.value.trim(), digits = ph.value.replace(/\D/g, '');
@@ -165,12 +217,10 @@ async function submit() {
   }
   if (sending) return; sending = true;
   try {
-    if (FORM_ENDPOINT) {
-      const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ name, phone: '+' + digits }) });
-      let result = {};
-      try { result = await r.json(); } catch (_) {}
-      if (!r.ok || !result.ok) { const error = new Error(result.error || ('http ' + r.status)); error.detail = result.detail || ''; throw error; }
+    if (!FORM_ENDPOINT || FORM_ENDPOINT.indexOf('ВСТАВЬТЕ_URL_') === 0) {
+      throw new Error('form_backend_not_configured');
     }
+    await sendApplicationToAppsScript(name, '+' + digits);
     const t = $('.thanks', f);
     t.textContent = 'Спасибо! Мы свяжемся с вами';
     f.classList.add('done');
