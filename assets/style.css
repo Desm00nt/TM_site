@@ -93,6 +93,7 @@ body{margin:0;background:#D9E3F4;font-family:"Montserrat",system-ui,sans-serif;c
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .thanks{background:#EC812D;border-radius:999px;position:absolute;display:none;align-items:center;justify-content:center;text-align:center;color:#F8F8F8;font-family:"Montserrat",sans-serif;font-weight:500;pointer-events:none}
 .fm.done .thanks{display:flex;animation:pop .6s both}
+.fm.sending .thanks{display:flex;animation:none}
 .fm.done~*{}
 /* ---------- popup ---------- */
 .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(37,107,198,.9);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
