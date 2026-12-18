@@ -166,7 +166,7 @@ async function submit() {
   if (sending) return; sending = true;
   try {
     if (FORM_ENDPOINT) {
-      const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, phone: '+' + digits }) });
+      const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ name, phone: '+' + digits }) });
       let result = {};
       try { result = await r.json(); } catch (_) {}
       if (!r.ok || !result.ok) { const error = new Error(result.error || ('http ' + r.status)); error.detail = result.detail || ''; throw error; }
