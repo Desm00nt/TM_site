@@ -62,8 +62,8 @@ function doPost(e) {
 
   const safeResult = JSON.stringify(result).replace(/</g, '\\u003c');
   const html = '<!doctype html><html><head><meta charset="utf-8"></head><body><script>' +
-    'window.parent.postMessage(' + safeResult + ', "*");' +
-    '<\\/script></body></html>';
+    'window.top.postMessage(' + safeResult + ', "*");' +
+    '</' + 'script></body></html>';
 
   return HtmlService.createHtmlOutput(html)
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
