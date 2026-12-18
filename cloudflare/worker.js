@@ -34,7 +34,8 @@ export default {
 
     if (origin !== ALLOWED_ORIGIN) return json({ ok: false, error: "forbidden_origin" }, 403, "");
     if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405, origin);
-    if (!request.headers.get("Content-Type")?.toLowerCase().includes("application/json")) {
+    const contentType = (request.headers.get("Content-Type") || "").toLowerCase();
+    if (!contentType.includes("application/json") && !contentType.includes("text/plain")) {
       return json({ ok: false, error: "invalid_content_type" }, 415, origin);
     }
     if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
