@@ -1,8 +1,7 @@
 (() => {
 'use strict';
 /* ====== НАСТРОЙКА ======
-   FORM_ENDPOINT — адрес вашего обработчика заявок (POST, JSON: {name, phone}).
-   Пока адрес пуст, форма проверяет поля и показывает «Спасибо», но никуда не отправляет. */
+   FORM_ENDPOINT — URL опубликованного Google Apps Script Web App (оканчивается на /exec). */
 const FORM_ENDPOINT = 'ВСТАВЬТЕ_URL_ВЕБ_ПРИЛОЖЕНИЯ_GOOGLE_APPS_SCRIPT';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -191,7 +190,6 @@ function sendApplicationToAppsScript(name, phone) {
       error ? reject(error) : resolve();
     };
     const onMessage = (event) => {
-      if (event.source !== iframe.contentWindow) return;
       const data = event.data;
       if (!data || data.type !== 'tm-form-result' || data.requestId !== requestId) return;
       if (data.ok) finish();
