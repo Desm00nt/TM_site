@@ -91,7 +91,7 @@ body{margin:0;background:#D9E3F4;font-family:"Montserrat",system-ui,sans-serif;c
 .fin:focus{box-shadow:0 0 0 3px #EC812D}
 .fin.err{box-shadow:0 0 0 3px #EC812D;animation:shake .4s}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
-.thanks{background:#EC812D;border-radius:999px;position:absolute;display:none;align-items:center;justify-content:center;text-align:center;color:#F8F8F8;font-family:"Montserrat",sans-serif;font-weight:500;pointer-events:none}
+.thanks{box-sizing:border-box;padding:8px 14px;background:#256BC6;border:1px solid rgba(255,255,255,.55);box-shadow:0 5px 16px rgba(20,48,88,.18);border-radius:16px;position:absolute;display:none;align-items:center;justify-content:center;text-align:center;color:#F8F8F8;font-family:"Montserrat",sans-serif;font-weight:600;line-height:1.35;pointer-events:none;white-space:normal}
 .fm.done .thanks{display:flex;animation:pop .6s both}
 .fm.sending .thanks{display:flex;animation:none}
 .fm.done~*{}
@@ -123,7 +123,7 @@ body{margin:0;background:#D9E3F4;font-family:"Montserrat",system-ui,sans-serif;c
 .mx::before,.mx::after{content:"";position:absolute;left:11px;top:21px;width:22px;height:2.5px;border-radius:2px;background:#F8F8F8;transform:rotate(45deg)}
 .mx::after{transform:rotate(-45deg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
-#desk .thanks{font-size:18px}#mob .thanks{font-size:14px}
+#desk .thanks{font-size:12px}#mob .thanks{font-size:11px}
 .s.hov{cursor:default}
 [data-act=menu]{position:relative}
 [data-act=menu]::after{content:"";position:absolute;inset:-16px}
