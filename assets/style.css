@@ -57,6 +57,8 @@ body{margin:0;background:#D9E3F4;font-family:"Montserrat",system-ui,sans-serif;c
 .btn img{pointer-events:none}
 .btn:hover{transform:translateY(-2px);filter:drop-shadow(0 6px 8px rgba(236,129,45,.28))}
 .btn:active{transform:scale(.96);filter:none}
+/* Кнопка отправки всегда остаётся неизменной */
+.submit-btn,.submit-btn:hover,.submit-btn:active{transform:none!important;filter:none!important;transition:none!important;opacity:1!important}
 .hs:focus-visible,.btn:focus-visible,.fh:focus-visible,.arr:focus-visible{outline:3px solid #EC812D;outline-offset:2px}
 /* ---------- FAQ ---------- */
 .fi{position:absolute;pointer-events:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -91,9 +93,8 @@ body{margin:0;background:#D9E3F4;font-family:"Montserrat",system-ui,sans-serif;c
 .fin:focus{box-shadow:0 0 0 3px #EC812D}
 .fin.err{box-shadow:0 0 0 3px #EC812D;animation:shake .4s}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
-.thanks{box-sizing:border-box;padding:8px 14px;background:#256BC6;border:1px solid rgba(255,255,255,.55);box-shadow:0 5px 16px rgba(20,48,88,.18);border-radius:16px;position:absolute;display:none;align-items:center;justify-content:center;text-align:center;color:#F8F8F8;font-family:"Montserrat",sans-serif;font-weight:600;line-height:1.35;pointer-events:none;white-space:normal}
-.fm.done .thanks{display:flex;animation:pop .6s both}
-.fm.sending .thanks{display:flex;animation:none}
+.thanks{box-sizing:border-box;padding:0;background:transparent;border:0;box-shadow:none;border-radius:0;position:absolute;display:none;align-items:center;justify-content:center;text-align:center;color:#256BC6;font-family:"Montserrat",sans-serif;font-size:14px;font-weight:600;line-height:1.35;pointer-events:none;white-space:normal}
+.fm.done .thanks,.fm.sending .thanks{display:flex}
 .fm.done~*{}
 /* ---------- popup ---------- */
 .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(37,107,198,.9);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
