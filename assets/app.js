@@ -149,7 +149,13 @@ function formInit(st) {
   const f = $('.fm', st), ph = $('[name=phone]', f), nm = $('[name=name]', f);
   ph.addEventListener('input', () => { ph.value = fmtPhone(ph.value); });
   [nm, ph].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submit(); } }));
-  [nm, ph].forEach(i => i.addEventListener('input', () => i.classList.remove('err')));
+  [nm, ph].forEach(i => i.addEventListener('input', () => {
+    i.classList.remove('err');
+    if (f.classList.contains('done')) {
+      f.classList.remove('done');
+      $('.thanks', f).textContent = '';
+    }
+  }));
 }
 let sending = false;
 function sendApplicationToAppsScript(name, phone) {
@@ -215,11 +221,9 @@ async function submit() {
   }
   if (sending) return; sending = true;
   const t = $('.thanks', f);
-  const btn = $('[data-act=submit]', st);
-  const btnSurface = btn && btn.closest('.s');
   t.textContent = 'Отправляем заявку…';
+  f.classList.remove('done');
   f.classList.add('sending');
-  if (btnSurface) btnSurface.style.pointerEvents = 'none';
   [nm, ph].forEach(i => i.disabled = true);
   try {
     if (!FORM_ENDPOINT || FORM_ENDPOINT.indexOf('ВСТАВЬТЕ_URL_') === 0) {
@@ -229,11 +233,11 @@ async function submit() {
     t.textContent = 'Заявка отправлена! Мы свяжемся с вами';
     f.classList.remove('sending');
     f.classList.add('done');
-    if (btnSurface) { btnSurface.style.transition = 'opacity .3s'; btnSurface.style.opacity = 0; }
+    f.reset();
+    [nm, ph].forEach(i => { i.disabled = false; i.classList.remove('err'); });
   } catch (err) {
     f.classList.remove('sending');
     t.textContent = '';
-    if (btnSurface) btnSurface.style.pointerEvents = '';
     [nm, ph].forEach(i => i.disabled = false);
     console.error('Ошибка отправки заявки:', err);
     const reason = err && err.message ? err.message : 'unknown_error';
