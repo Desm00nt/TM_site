@@ -5,6 +5,7 @@
  * 1. In Project Settings -> Script properties add:
  *    TELEGRAM_BOT_TOKEN = your bot token
  *    TELEGRAM_CHAT_ID = 1720877507
+ *    Заявки отправляются также на дополнительный ID 755334329.
  * 2. Deploy -> New deployment -> Web app
  *    Execute as: Me
  *    Who has access: Anyone
@@ -19,11 +20,12 @@ function doPost(e) {
   const digits = phone.replace(/\D/g, '');
   const token = PropertiesService.getScriptProperties().getProperty('TELEGRAM_BOT_TOKEN');
   const chatId = PropertiesService.getScriptProperties().getProperty('TELEGRAM_CHAT_ID');
+  const chatIds = [...new Set([chatId, '755334329'].filter(Boolean))];
 
   let result;
   if (!requestId) {
     result = { type: 'tm-form-result', requestId: '', ok: false, error: 'invalid_request' };
-  } else if (!token || !chatId) {
+  } else if (!token || chatIds.length === 0) {
     result = { type: 'tm-form-result', requestId: requestId, ok: false, error: 'server_not_configured' };
   } else if (name.length < 2 || name.length > 80 || /[\r\n<>]/.test(name)) {
     result = { type: 'tm-form-result', requestId: requestId, ok: false, error: 'invalid_name' };
@@ -40,18 +42,25 @@ function doPost(e) {
     ].join('\n');
 
     try {
-      const response = UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
-        method: 'post',
-        contentType: 'application/json',
-        payload: JSON.stringify({
-          chat_id: chatId,
-          text: message,
-          disable_web_page_preview: true
-        }),
-        muteHttpExceptions: true
-      });
-      const data = JSON.parse(response.getContentText() || '{}');
-      result = response.getResponseCode() >= 200 && response.getResponseCode() < 300 && data.ok
+      let allSent = true;
+      for (const recipientId of chatIds) {
+        const response = UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
+          method: 'post',
+          contentType: 'application/json',
+          payload: JSON.stringify({
+            chat_id: recipientId,
+            text: message,
+            disable_web_page_preview: true
+          }),
+          muteHttpExceptions: true
+        });
+        const data = JSON.parse(response.getContentText() || '{}');
+        if (!(response.getResponseCode() >= 200 && response.getResponseCode() < 300 && data.ok)) {
+          allSent = false;
+          console.error('Telegram delivery failed for chat ' + recipientId + ': ' + response.getContentText());
+        }
+      }
+      result = allSent
         ? { type: 'tm-form-result', requestId: requestId, ok: true }
         : { type: 'tm-form-result', requestId: requestId, ok: false, error: 'telegram_rejected' };
     } catch (err) {
